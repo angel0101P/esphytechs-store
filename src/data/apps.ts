@@ -118,7 +118,7 @@ export const STORE_APPS: StoreApp[] = [
       version: 'v1.0.9',
       sizeFormatted: '68.4 MB',
       downloadUrl: `https://github.com/${GYMMANAGER_GITHUB_OWNER}/${GYMMANAGER_GITHUB_REPO}/releases/latest`,
-      fileName: 'GymManager.exe',
+      fileName: 'GymManager-Windows.zip',
       publishedAt: '2026-12-18T14:00:00Z',
       notes: [
         '### Mejoras en el POS bimoneda',

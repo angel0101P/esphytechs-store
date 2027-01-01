@@ -50,10 +50,10 @@ export function AppDetailView({ app }: AppDetailViewProps) {
   }, [app.name]);
 
   const handleDirectDownload = () => {
-    const isDirectExe = release.downloadUrl.toLowerCase().endsWith('.exe');
+    const isDirectFile = /\.(zip|exe)$/i.test(release.downloadUrl);
     const link = document.createElement('a');
     link.href = release.downloadUrl;
-    if (isDirectExe) {
+    if (isDirectFile) {
       link.download = release.fileName;
     } else {
       link.target = '_blank';
@@ -200,11 +200,11 @@ export function AppDetailView({ app }: AppDetailViewProps) {
 
               <div className="hidden sm:block">
                 <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
-                  Distribución
+                  Formato
                 </p>
                 <p className="mt-0.5 flex items-center gap-1 text-sm font-semibold text-slate-200">
                   <ShieldCheck className="h-4 w-4 text-blue-400" aria-hidden="true" />
-                  Ejecutable oficial (Portable)
+                  Portable (.zip)
                 </p>
               </div>
             </div>
@@ -231,13 +231,24 @@ export function AppDetailView({ app }: AppDetailViewProps) {
                     )}
                   </button>
 
-                  <span className="text-xs text-slate-500">
-                    Sin instalación · Solo descarga y abre{' '}
-                    <span className="font-medium text-slate-300">
-                      {release.fileName}
-                    </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-[#0B0F17]/80 px-3 py-1 text-xs font-medium text-slate-300">
+                    <span>Portable (.zip)</span>
+                    <span className="text-slate-600">·</span>
+                    <span className="text-slate-400">{release.sizeFormatted}</span>
                   </span>
                 </div>
+
+                <p className="mt-3 text-xs leading-relaxed text-slate-400">
+                  Descarga el archivo{' '}
+                  <code className="rounded bg-slate-800/90 px-1.5 py-0.5 text-[11px] text-blue-300">
+                    .zip
+                  </code>
+                  , descomprímelo y abre{' '}
+                  <code className="rounded bg-slate-800/90 px-1.5 py-0.5 text-[11px] text-slate-200">
+                    GymManager.exe
+                  </code>
+                  . No requiere instalación.
+                </p>
 
                 {/* Collapsible Windows SmartScreen helper */}
                 <SmartScreenNotice />

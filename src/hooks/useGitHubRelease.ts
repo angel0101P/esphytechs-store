@@ -65,7 +65,7 @@ export function useGitHubRelease(
 ) {
   const owner = github?.owner;
   const repo = github?.repo;
-  const cacheKey = owner && repo ? `esphytechs_release_${owner}_${repo}` : null;
+  const cacheKey = owner && repo ? `esphytechs_release_v2_${owner}_${repo}` : null;
 
   const [release, setRelease] = useState<ReleaseInfo>(() => {
     if (cacheKey) {
@@ -134,22 +134,27 @@ export function useGitHubRelease(
 
         const data = (await response.json()) as GitHubReleaseApiResponse;
         const assets = Array.isArray(data.assets) ? data.assets : [];
+        const zipAsset = assets.find((asset) =>
+          asset.name.toLowerCase().endsWith('.zip')
+        );
         const exeAsset = assets.find((asset) =>
           asset.name.toLowerCase().endsWith('.exe')
         );
+        const selectedAsset = zipAsset ?? exeAsset;
 
         const nextRelease: ReleaseInfo = {
           version: data.tag_name?.trim() || fallback.version,
           notes: data.body?.trim() || fallback.notes,
-          downloadUrl: exeAsset?.browser_download_url || fallback.downloadUrl,
-          fileName: exeAsset?.name || fallback.fileName,
-          sizeFormatted: exeAsset
-            ? formatBytesToMB(exeAsset.size)
+          downloadUrl:
+            selectedAsset?.browser_download_url || fallback.downloadUrl,
+          fileName: selectedAsset?.name || fallback.fileName,
+          sizeFormatted: selectedAsset
+            ? formatBytesToMB(selectedAsset.size)
             : fallback.sizeFormatted,
           publishedAt: data.published_at || fallback.publishedAt || null,
           releasePageUrl:
             data.html_url || `https://github.com/${owner}/${repo}/releases/latest`,
-          isFallback: !exeAsset,
+          isFallback: !selectedAsset,
         };
 
         setRelease(nextRelease);

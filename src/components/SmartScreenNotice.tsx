@@ -30,11 +30,15 @@ export function SmartScreenNotice() {
       {open && (
         <div className="border-t border-slate-800/80 px-4 pb-4 pt-3 text-xs leading-relaxed text-slate-400 sm:text-sm">
           <p className="mb-2.5 text-slate-300">
-            GymManager no requiere instalación: solo descarga y abre{' '}
+            Al descomprimir el archivo{' '}
+            <code className="rounded bg-slate-800 px-1.5 py-0.5 text-xs text-blue-300">
+              .zip
+            </code>{' '}
+            y abrir{' '}
             <code className="rounded bg-slate-800 px-1.5 py-0.5 text-xs text-blue-300">
               GymManager.exe
-            </code>
-            . Si Windows muestra el aviso &ldquo;Protegió su PC&rdquo;:
+            </code>{' '}
+            por primera vez, si Windows muestra &ldquo;Protegió su PC&rdquo;:
           </p>
           <ol className="list-decimal space-y-1.5 pl-4 marker:text-blue-400">
             <li>
